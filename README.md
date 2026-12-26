@@ -1,16 +1,16 @@
-# Logic Control Bus ($C_{\text{bank},1}$) — Charge and Discharge Simulation
+# Logic Control Bus $\(C_{\text{bank},1}\)$ — Charge and Discharge Simulation
 
-This component implements the analytical modeling and transient circuit simulation for the **12 V / 9 V logic control capacitor bank (\(C_{\text{bank},1}\))** operating within an ultra-high vacuum (UHV) instrumentation system. It evaluates rectified RC charging dynamics, Zener voltage clamping, and exponential discharge behavior during active Kirchhoff bridge switching.
+This component implements the analytical modeling and transient circuit simulation for the **12 V / 9 V logic control capacitor bank $\(C_{\text{bank},1}\)$** operating within an ultra-high vacuum (UHV) instrumentation system. It evaluates rectified RC charging dynamics, Zener voltage clamping, and exponential discharge behavior during active Kirchhoff bridge switching.
 
 ## 📊 Visual Output
 
 The script renders a two-panel analytical figure evaluating both operational phases:
-* **Charging Phase (\(R_{\text{lim}} = 47\,\text{k}\Omega\), \(\tau = 10.34\,\text{s}\)):** Tracks the terminal voltage across the \(220\,\mu\text{F}\) capacitor bank over a \(15\,\text{s}\) window, highlighting the \(12.0\,\text{V}\) Zener diode clamping threshold and the exact regulation time (\(t \approx 7.34\,\text{s}\)).
+* **Charging Phase $\(R_{\text{lim}} = 47\,\text{k}\Omega\), \(\tau = 10.34\,\text{s}\)$:** Tracks the terminal voltage across the $220\,\mu\text{F}$ capacitor bank over a $15 \text{s}$ window, highlighting the $12.0\,\text{V}$ Zener diode clamping threshold and the exact regulation time $\(t \approx 7.34\,\text{s}\)$.
 * **Discharge Phase in Kirchhoff Bridge (\(\tau_{\text{disch}} \approx 11.95\,\text{ms}\)):** Evaluates the exponential voltage decay over a \(40\,\text{ms}\) actuation window under an active load current of \(I_1 \approx 165.7\,\text{mA}\), comparing the capacitor rail against the \(9.0\,\text{V}\) DC-DC B1209S converter regulation floor.
 
 ## 🛠️ Technical Details & Specifications
 
-* **Mathematical Foundations:** Computes rectified charging voltage via \(V(t) = V_{\text{eff}}(1 - e^{-t/\tau})\) with \(V_{\text{eff}} = V_{\text{peak}} - 2V_d = 23.6\,\text{V}\), and models bridge discharge using an equivalent load resistance \(R_{\text{eq}} = 9.0\,\text{V} / 0.16569\,\text{A} \approx 54.32\,\Omega\).
+* **Mathematical Foundations:** Computes rectified charging voltage via $\[V(t) = V_{\text{eff}}(1 - e^{-t/\tau})\) with \(V_{\text{eff}} = V_{\text{peak}} - 2V_d = 23.6\,\text{V}\]$, and models bridge discharge using an equivalent load resistance $\(R_{\text{eq}} = 9.0\,\text{V} / 0.16569\,\text{A} \approx 54.32\,\Omega\)$.
 * **Core Dependencies:** `numpy`, `matplotlib`.
 * **Execution Paradigm:** Generates high-resolution (`300 dpi`) dual-panel comparative plots for hardware timing verification and Appendix S.V.D documentation.
 
