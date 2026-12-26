@@ -10,7 +10,7 @@ The script renders a two-panel analytical figure evaluating both operational pha
 
 ## 🛠️ Technical Details & Specifications
 
-* **Mathematical Foundations:** Computes rectified charging voltage via $`\[V(t) = V_{\text{eff}}(1 - e^{-t/\tau})\) with \(V_{\text{eff}} = V_{\text{peak}} - 2V_d = 23.6\,\text{V}\]`$, and models bridge discharge using an equivalent load resistance $\(R_{\text{eq}} = 9.0\,\text{V} / 0.16569\,\text{A} \approx 54.32\,\Omega\)$.
+* **Mathematical Foundations:** Computes rectified charging voltage via $\[V(t) = V_{\text{eff}}(1 - e^{-t/\tau})\)$ with $\(V_{\text{eff}} = V_{\text{peak}} - 2V_d = 23.6\,\text{V}\]$, and models bridge discharge using an equivalent load resistance $\(R_{\text{eq}} = 9.0\,\text{V} / 0.16569\,\text{A} \approx 54.32\,\Omega\)$.
 * **Core Dependencies:** `numpy`, `matplotlib`.
 * **Execution Paradigm:** Generates high-resolution (`300 dpi`) dual-panel comparative plots for hardware timing verification and Appendix S.V.D documentation.
 
