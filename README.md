@@ -6,7 +6,7 @@ This component implements the analytical modeling and transient circuit simulati
 
 The script renders a two-panel analytical figure evaluating both operational phases:
 * **Charging Phase $\(R_{\text{lim}} = 47\,\text{k}\Omega\), \(\tau = 10.34\,\text{s}\)$:** Tracks the terminal voltage across the $220\,\mu\text{F}$ capacitor bank over a $15 \text{s}$ window, highlighting the $12.0\,\text{V}$ Zener diode clamping threshold and the exact regulation time $\(t \approx 7.34\,\text{s}\)$.
-* **Discharge Phase in Kirchhoff Bridge $(\tau_{\text{disch}} \approx 11.95\,\text{ms}\)$:** Evaluates the exponential voltage decay over a \(40\,\text{ms}\) actuation window under an active load current of $I_1 \approx 165.7\,\text{mA}$, comparing the capacitor rail against the \(9.0\,\text{V}\) DC-DC B1209S converter regulation floor.
+* **Discharge Phase in Kirchhoff Bridge $(\tau_{\text{disch}} \approx 11.95\,\text{ms}\)$:** Evaluates the exponential voltage decay over a $40\,\text{ms}$ actuation window under an active load current of $I_1 \approx 165.7\,\text{mA}$, comparing the capacitor rail against the \(9.0\,\text{V}\) DC-DC B1209S converter regulation floor.
 
 ## 🛠️ Technical Details & Specifications
 
